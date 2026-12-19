@@ -68,6 +68,11 @@ jobs:
         run: npm ci
 
       - name: Run unit and frontend tests
+        env:
+          FX_MAX_RATE_AGE_SECONDS: "300"
+          FX_MAX_MARKET_SPREAD_BPS: "500"
+          FX_MAX_MARKET_RATE_DEVIATION_BPS: "1000"
+          FX_MAX_CLIENT_DEVIATION_BPS: "1000"
         run: npm test
 
       - name: Build backend
