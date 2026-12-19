@@ -73,7 +73,9 @@ jobs:
           FX_MAX_MARKET_SPREAD_BPS: "500"
           FX_MAX_MARKET_RATE_DEVIATION_BPS: "1000"
           FX_MAX_CLIENT_DEVIATION_BPS: "1000"
-        run: npm test
+        run: |
+          echo "FX_MAX_MARKET_SPREAD_BPS=${FX_MAX_MARKET_SPREAD_BPS:-<empty>}"
+          npm test
 
       - name: Build backend
         run: npm run build:backend
