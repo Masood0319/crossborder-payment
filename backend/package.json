@@ -8,6 +8,7 @@
     "start": "node src/index.js",
     "dev": "node --watch src/index.js",
     "build": "node --check src/index.js && node --check src/gateway/server.js && node --check src/gateway/database.js && node --check src/gateway/environment.js && node --check src/gateway/treasury-routes.js && node --check src/gateway/consumer-routes.js && node --check src/gateway/routes.js && node --check src/gateway/transfer-lifecycle.js && node --check src/routing/routing-engine.js && node --check src/routing/simulated-provider-adapters.js && node --check scripts/database-utils.js && node --check scripts/diagnose-database.js && node --check scripts/test-database.js && node --check scripts/migration-status.js && node --check scripts/deploy-migrations.js",
+    "pretest": "prisma generate --schema prisma/schema.prisma",
     "test": "node tests/run-backend-tests.js && node --test tests/infrastructure-reliability.js tests/routing-engine.js",
     "test:postgres": "node tests/postgres-integration.js",
     "test:security:postgres": "node tests/security-hardening-postgres.js",
