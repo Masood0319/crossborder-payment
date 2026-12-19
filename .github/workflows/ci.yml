@@ -67,6 +67,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Generate Prisma client from backend schema
+        run: npm run prisma:generate --workspace backend
+
       - name: Run unit and frontend tests
         env:
           FX_MAX_RATE_AGE_SECONDS: "300"
@@ -82,9 +85,6 @@ jobs:
 
       - name: Build consumer application
         run: npm run build:consumer
-
-      - name: Generate Prisma client from backend schema
-        run: npm run prisma:generate --workspace backend
 
       - name: Deploy checked-in migrations
         run: npm run prisma:migrate --workspace backend
